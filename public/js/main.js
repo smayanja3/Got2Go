@@ -1,5 +1,9 @@
 const editForm = document.querySelector('#editF')
 const userLocation = document.querySelector('#userLocation')
+// used to create sort restrooms rom nearest to me
+const latInput = document.querySelector('#lat')
+const lngInput = document.querySelector('#lng')
+const savedLocation = localStorage.getItem('userLocation')
 
 // PUT ======================================================================
 //---- edit form on the edit page
@@ -31,25 +35,41 @@ if (editForm) {
 
 // GET LOCATION ===================================================================
 //----
-userLocation.addEventListener('click', (grabL) => {
-    console.log('Hello User')
-    if ("geolocation" in navigator) {
-        navigator.geolocation.getCurrentPosition(
-            (position) => {
-                const coords = {
-                    lat: position.coords.latitude,
-                    lng: position.coords.longitude
-                };// need stringify because localStorage can only store strings
-                localStorage.setItem('userLocation', JSON.stringify(coords));
-                console.log('Saved', coords);
-            },
-            (error) => {
-                console.error("Location error:", error.message);
-            }
-        );
-    }
-})
+if (userLocation) {
+    userLocation.addEventListener('click', () => {
+        console.log('Hello User')
+        if ("geolocation" in navigator) {
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const coords = {
+                        lat: position.coords.latitude,
+                        lng: position.coords.longitude
+                    };// need stringify because localStorage can only store strings
+                    localStorage.setItem('userLocation', JSON.stringify(coords));
+                    console.log('Saved', coords);
+
+                    if (latInput && lngInput) {
+                        latInput.value = coords.lat
+                        lngInput.value = coords.lng
+                    }
+
+                },
+                (error) => {
+                    console.error("Location error:", error.message);
+                }
+            );
+        }
+    })
+}
 
 
-// DELETE ===================================================================
+//SORT- NEAREST TO ME ===================================================================
 //---- 
+console.log('latInput', latInput)
+console.log('lngInput', lngInput)
+console.log('savedLocation', savedLocation)
+if (latInput && lngInput && savedLocation) {
+    const { lat, lng } = JSON.parse(savedLocation)
+    latInput.value = lat
+    lngInput.value = lng
+}

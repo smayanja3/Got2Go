@@ -22,9 +22,12 @@
           <select name="sort" id="sort">
                <option value="">Default</option>
                 <option value="rating" <%= query.sort === 'rating' ? 'selected' : '' %>>Highest rated</option>
-               <!-- <option value=""></option>
-               <option value=""></option> -->
+               <option value="nearest" <query.sort === 'nearest' ? 'selected' : '' %>>Nearest to me</option>
+               <option value=""></option>
           </select>
+          <!-- hiden from the user but stil sent as part of the query but still sent  -->
+          <input type="hidden" id="lat" name="lat">
+          <input type="hidden" id="lng" name="lng">
 
          
 
@@ -53,6 +56,7 @@
 
 </main>
   <%- include('partials/footer') %>
+   <script src="/js/main.js"></script>
 </body>
 
 </html>
