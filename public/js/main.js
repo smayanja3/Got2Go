@@ -32,11 +32,16 @@ if (editForm) {
 // GET LOCATION ===================================================================
 //----
 userLocation.addEventListener('click', (grabL) => {
-console.log('Hello User')
+    console.log('Hello User')
     if ("geolocation" in navigator) {
         navigator.geolocation.getCurrentPosition(
             (position) => {
-                console.log(position.coords.latitude, position.coords.longitude);
+                const coords = {
+                    lat: position.coords.latitude,
+                    lng: position.coords.longitude
+                };// need stringify because localStorage can only store strings
+                localStorage.setItem('userLocation', JSON.stringify(coords));
+                console.log('Saved', coords);
             },
             (error) => {
                 console.error("Location error:", error.message);

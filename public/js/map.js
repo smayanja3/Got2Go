@@ -29,6 +29,14 @@ async function addPins() {
 
     const mapElement = document.querySelector('gmp-map')
 
+    // if user saves their location and center to their location
+    const saved = localStorage.getItem('userLocation')
+    if(saved){
+        const { lat, lng } = JSON.parse(saved)
+        mapElement.center = {  lat, lng }
+       // mapElement.zoom = 15
+    }
+
     // ask my SERVER/ DB for the restrooms
     const response = await fetch('/api/restrooms')
     const restrooms = await response.json()
