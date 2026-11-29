@@ -1,6 +1,38 @@
 <%- include('partials/head', { title: 'Got2Go: find a clean restroom, fast' }) %>
     <%- include('partials/nav') %>
 <main>
+<!-- filter & sort form -->
+<!-- /restrooms?isFree=true ->// 
+ /restrooms =  the page action(form)
+ ? = data starts here or query starts
+ isFree = the key from the checkbox name
+ =true = the value coming from the checkbox
+ -->
+     <form action="/restrooms" method="GET">
+          <!--free filter  -->
+          <input type="checkbox" id="isFree" name="isFree" value="true" <%= query.isFree === 'true' ? 'checked' : '' %>>
+          <label for="isFree">Free only</label>
+
+          <!-- baby changing filter -->
+          <input type="checkbox" id="babyChanging" name="babyChanging" value="true" <%= query.babyChanging === 'true' ? 'checked' : '' %>>
+          <label for="babyChanging">Baby Changing Table</label>
+
+          <!-- sort by rating & location -->
+          <label for="sort">Sort by</label>
+          <select name="sort" id="sort">
+               <option value="">Default</option>
+                <option value="rating" <%= query.sort === 'rating' ? 'selected' : '' %>>Highest rated</option>
+               <!-- <option value=""></option>
+               <option value=""></option> -->
+          </select>
+
+         
+
+
+          <button type="submit">Apply</button>
+     </form>
+
+<!-- end of filter & sort -->
     <h1>All Restrooms</h1>
 
    <% if(restrooms.length === 0) { %>

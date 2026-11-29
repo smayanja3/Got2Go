@@ -3,10 +3,30 @@ const Review = require('../models/review')
 
 module.exports = {
     index: async (req, res) => {
+        console.log('query', req.query)
         try {
+            //empty filter 
+            const filter = {}
+
+            // only add ifFree is the checkedbox was checked
+            if(req.query.isFree === 'true'){
+                filter.isFree = true
+            }
+            if(req.query.babyChanging === 'true'){
+                filter.babyChanging = true
+            }
+
+            const sortBy = {}
+
+            if(req.query.sort === 'rating'){
+                sortBy.avgRating = -1
+            }
+
+            console.log('filter', filter)
+
             const restrooms = await
-                Restroom.find()
-            res.render('restrooms', { restrooms })
+                Restroom.find(filter).sort(sortBy) // <- returns every restrooms need to filter 
+            res.render('restrooms', { restrooms, query: req.query })
         } catch (err) {
             console.log(err.message)
             res.status(500).send('Something went wrong')
