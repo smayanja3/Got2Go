@@ -29,12 +29,18 @@ async function importRestrooms() {
         data.map(r => Restroom.findOneAndUpdate(
             { externalId: r.id },
             {
-                externalId: r.id,
-                name: r.name,
-                address: `${r.street}, ${r.city}, ${r.state}`,
-                lat: r.latitude,
-                lng: r.longitude,
-                babyChanging: r.changing_table,
+                $set: {
+                    externalId: r.id,
+                    name: r.name,
+                    address: `${r.street}, ${r.city}, ${r.state}`,
+                    lat: r.latitude,
+                    lng: r.longitude,
+                    accessible: r.accessible,
+                    unisex: r.unisex,
+                    directions: r.directions,
+                },
+                //prevents user changes to affect new imports
+                $setOnInsert: { babyChanging: r.changing_table },
             },
             { upsert: true, runValidators: true }
         ))
@@ -58,9 +64,11 @@ importRestrooms().catch(err => {
     process.exit(1) // <--- something went wrong
 })
 
-/* 
+/*
 Town	LAT	LNG
 Waltham	42.3765	-71.2356
 Newton	42.3370	-71.2092
 Burlington	42.5048	-71.1956
 */
+
+// after changes run --> nmp run import

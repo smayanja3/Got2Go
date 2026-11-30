@@ -73,3 +73,6 @@ if (latInput && lngInput && savedLocation) {
     latInput.value = lat
     lngInput.value = lng
 }
+
+//WHERE I LEFT OFF 11/26 SAT
+//lat nad lng are strings converyt to numbers nd then use them in the sort

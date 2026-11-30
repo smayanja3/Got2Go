@@ -1,6 +1,7 @@
 <%- include('partials/head', { title: 'Got2Go: find a clean restroom, fast' }) %>
     <%- include('partials/nav') %>
-<main>
+<main class="browseBox">
+     <h1>Restrooms in Boston</h1>
 <!-- filter & sort form -->
 <!-- /restrooms?isFree=true ->// 
  /restrooms =  the page action(form)
@@ -8,47 +9,71 @@
  isFree = the key from the checkbox name
  =true = the value coming from the checkbox
  -->
-     <form action="/restrooms" method="GET">
+     <form action="/restrooms" method="GET" class="filterBox">
           <!--free filter  -->
           <input type="checkbox" id="isFree" name="isFree" value="true" <%= query.isFree === 'true' ? 'checked' : '' %>>
-          <label for="isFree">Free only</label>
+          <label for="isFree" class="chip" >Free only</label>
 
           <!-- baby changing filter -->
           <input type="checkbox" id="babyChanging" name="babyChanging" value="true" <%= query.babyChanging === 'true' ? 'checked' : '' %>>
-          <label for="babyChanging">Baby Changing Table</label>
+          <label for="babyChanging" class="chip" >Baby Changing Table</label>
 
           <!-- sort by rating & location -->
+          <div class="sortBox">
           <label for="sort">Sort by</label>
           <select name="sort" id="sort">
                <option value="">Default</option>
                 <option value="rating" <%= query.sort === 'rating' ? 'selected' : '' %>>Highest rated</option>
-               <option value="nearest" <query.sort === 'nearest' ? 'selected' : '' %>>Nearest to me</option>
-               <option value=""></option>
+               <option value="nearest" <%= query.sort === 'nearest' ? 'selected' : '' %>>Nearest to me</option>
           </select>
+          </div>
           <!-- hiden from the user but stil sent as part of the query but still sent  -->
           <input type="hidden" id="lat" name="lat">
           <input type="hidden" id="lng" name="lng">
 
-         
-
-
-          <button type="submit">Apply</button>
+          <div class="filterActions">
+               <a href="/restrooms" class="resetLink">Rest</a>     
+               <button type="submit">Apply</button>
+          </div>
      </form>
 
 <!-- end of filter & sort -->
-    <h1>All Restrooms</h1>
 
+<p class="resultCount"><strong><%= restrooms.length %> restrooms</strong></p>
+<!-- empty filter message -->
    <% if(restrooms.length === 0) { %>
-        <p>No restrooms yet.</p>
+     <div class="emptyFilter" >
+          <h2>No restrooms match those filters</h2>
+        <!-- <p>No restrooms yet.</p> -->
+          <a href="/restrooms" class="buttonS">Clear filters</a> 
+     </div>
    <% } %>
 
-   <ul>
+   <ul class="restroomList">
     <% restrooms.forEach(restroom => { %>
-         <li>
-            <a href="/restrooms/<%= restroom._id %>"><%= restroom.name %></a>
-            <%= restroom.address %>
-             <%= restroom.isFree ? 'Free' : '' %>
-              <%= restroom.is24Hours ? '24 Hours' : '' %>
+         <li class="restroomRow">
+          <div class="rowInfo">
+            <h2><a href="/restrooms/<%= restroom._id %>"><%= restroom.name %></a></h2>
+            <p class="rowAddress">
+            <%= restroom.address %> · <%= restroom.hours || 'Hours not reported' %> 
+            </p>
+
+            <!-- pill tags if  -->
+             <div class="tags">
+             <% if (restroom.ifFree) {%> <span class="tag">Free</span><% } %> 
+             <% if (restroom.babyChanging) {%> <span class="tag">Changing table</span><% } %> 
+             <% if (restroom.is24Hours) {%> <span class="tag">Open 24 hours</span><% } %>
+             </div>
+          </div>
+
+          <!-- rating section -->
+           <p class="rowRating">
+          <% if(restroom.ratingCount > 0 ){ %> 
+               <strong><%= restroom.avgRating.toFixed(1) %></strong>
+          <% } else { %>
+               No rating yet
+          <% } %>
+          </p>
          </li>
   <%  }) %>
    

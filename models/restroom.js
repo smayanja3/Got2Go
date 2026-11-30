@@ -17,6 +17,9 @@ const restroomSchema = new mongoose.Schema({
     is24Hours: { type: Boolean },
     hours: { type: String, default: '' },
     babyChanging: { type: Boolean },
+    accessible: { type: Boolean },
+    unisex: { type: Boolean },
+    directions: { type: String },
     lat: { type: Number },
     lng: { type: Number },
     externalId: { type: Number, unique: true, sparse: true }, // id from Refudge API
