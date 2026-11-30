@@ -11,12 +11,15 @@
  -->
      <form action="/restrooms" method="GET" class="filterBox">
           <!--free filter  -->
+         
+          <label for="isFree" class="chip">
           <input type="checkbox" id="isFree" name="isFree" value="true" <%= query.isFree === 'true' ? 'checked' : '' %>>
-          <label for="isFree" class="chip" >Free only</label>
+          Free only</label>
 
           <!-- baby changing filter -->
+          <label for="babyChanging" class="chip">
           <input type="checkbox" id="babyChanging" name="babyChanging" value="true" <%= query.babyChanging === 'true' ? 'checked' : '' %>>
-          <label for="babyChanging" class="chip" >Baby Changing Table</label>
+          Baby Changing Table</label>
 
           <!-- sort by rating & location -->
           <div class="sortBox">

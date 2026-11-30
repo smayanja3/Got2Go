@@ -161,7 +161,6 @@ header {
     border: 2px solid var(--line);
 }
 
-/* button hover affect */
 
 /* ---------- HERO CONTAINER ----------- */
 
@@ -257,8 +256,129 @@ header {
 
 /* ---------- BROWSE VIEW ----------- */
 
+.browseBox{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px 100px 20px;
+}
 
+.browseBox h1{
+    font-size: 40px;
+    margin-bottom: 20px;
+}
 
+.filterBox {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+/* filter chips */
+
+.chip{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+.chip input {
+    width: 18px;
+    height:18px;
+    accent-color: var(--green);
+}
+
+.sortBox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+}
+
+.sortBox select {
+    min-height: 45px;
+    padding: 0 12px;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    font-size: 16px;
+    background: var(--card);
+    color: var(--ink);
+}
+
+.filterActions {
+    display:flex;
+    align-items: center;
+    gap: 10px;
+    margin-left:auto;
+}
+
+.resetLink {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: underline; 
+}
+
+.resultCount {
+    margin: 20px 0 12px 0;
+    color: var(--muted);
+}
+
+/* restroom list */
+
+.restroomList {
+    list-style: none;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.restroomRow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding:20px;
+    border: 1px solid var(--line)
+}
+
+.rowInfo h2 {
+    font-size: 21px;
+}
+
+.rowInfo h2 a {
+    color: var(--ink)
+}
+
+.rowInfo h2 a:hover {
+    color: var(--green);
+    text-decoration: underline;
+}
+
+.rowAddress {
+    color: var(--muted);
+    font-size: 16px;
+    margin: 4px 0 10px 0;
+}
+
+/* tags */
+.tag {
+    padding: 2px 10px;
+    background: var(--page);
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 700;
+}
 
 /* ---------- FOOTER ----------- */
 
