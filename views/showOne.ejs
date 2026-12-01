@@ -1,36 +1,76 @@
 <%- include('partials/head', { title: 'Got2Go: find a clean restroom, fast' }) %>
     <%- include('partials/nav') %>
-    <main>
-        <h1>
-            <%= restroom.name %>
-        </h1>
-        <p>Address: <%= restroom.address %>
-        </p>
-        <a href="<%= restroom.mapsUrl %>" target="_blank">Get directions</a>
-        <p>Free: <%= restroom.isFree ? 'Yes' : 'No' %>
-        </p>
-        <p>Hours: <%= restroom.is24Hours ? 'Open 24 hours' : restroom.hours %>
-        </p>
-    <!-- average ratings  toFixed(1) shows one decimal place fo 4.334 = 4.3-->
-        <p>
-            <!-- only how if rating >= 1 -->
-           <% if(restroom.ratingCount){ %>
-            <!-- checks the decimal plce -->
-                Ratings: <%= restroom.avgRating.toFixed(1) %> / 5
-                <!-- how many rating are we comparing -->
-                (<%= restroom.ratingCount %> <%= restroom.ratingCount === 1 ? 'rating' : 'ratings' %>)
-          <%  } else { %>
-            No ratings yet.
-           <% } %>
-        </p>
+    <main class="showBox">
+        <a href="/restrooms" class="backLink">← Back to restrooms</a>
+        
+        <!-- top of page(name/ address/ rating/ buttons) -->
+       <section class="restroomHeader">
+            <h1><%= restroom.name %></h1>
+            <p class="addiLine"><%= restroom.address %></p>
+
+            <!-- average ratings  toFixed(1) shows one decimal place fo 4.334 = 4.3-->
+            <p class="ratingLine">
+                <!-- only how if rating >= 1 -->
+            <% if(restroom.ratingCount){ %>
+                <!-- checks the decimal plce -->
+                    ★ <strong><%= restroom.avgRating.toFixed(1) %></strong> / 5
+                    <!-- how many rating are we comparing -->
+                    (<%= restroom.ratingCount %> <%= restroom.ratingCount === 1 ? 'rating' : 'ratings' %>)
+            <%  } else { %>
+                No ratings yet.
+            <% } %>
+            </p>
+            <div class="actionRow">
+                <a href="<%= restroom.mapsUrl %>" target="_blank" class="buttonP">Get directions</a>
+            </div>
+        </section> 
+        <!-- detail card -->
+        <section class="detailsCard">
+            <div class="detailsHead">
+                <h2>Details</h2>
+                 <a href="/restrooms/edit/<%= restroom._id %>">Edit details</a>
+            </div>
+
+            <dl class="detailsGrid">
+                <div>
+                    <dt>Cost</dt>
+                    <dd><%= restroom.isFree ? 'Free' : 'Not free' %></dd>
+                </div>
+                <div>
+                    <dt>Hours</dt>
+                   <% if ( restroom.is24Hours) { %>
+                        <dd>Open 24 hours</dd>
+                   <% }else if (restroom.hours){ %>
+                        <dd><%= restroom.hours %></dd>
+                   <% }else{ %>
+                        <dd class="notReported">Not reported</dd>
+                  <%  } %>
+                </div>
+                <div>
+                    <dt>Changing Table</dt>
+                    <dd><%= restroom.babyChanging ? 'Yes' : 'Not Reported' %></dd>
+                </div>
+            </dl>
+            <!-- important extras: fields -->
+            <% if(restroom.directions){ %>
+                <p class="directions"><strong>How to find it: </strong><%= restroom.directions %></p>
+            <% } %>
+            
+             <% if(restroom.accessible || restroom.unisex){ %>
+                <div class="tags">
+                    <% if (restroom.accessible) { %><span class="tag">Reported accessible</span><% } %>
+                    <% if (restroom.unisex) { %><span class="tag">Unisex</span><% } %>
+                </div>
+            <% } %>
+        </section>
+
     <!-- photos gallery -->
      <section>
         <h2>Photos</h2>
-
        <% if(photos.length === 0){ %>
-            <p>No photos yet. Add one with your review!</p>
+            <p class="emptyText">No photos yet. Add one with your review!</p>
        <% } else { %>
-            <ul>
+            <ul class="photoGrid">
                 <% photos.forEach( photo => { %>
                     <li>
                         <img src="<%= photo.image %>" alt="Photo of <%= restroom.name %>" width="300">
@@ -41,19 +81,20 @@
         <% } %>
      </section>
 
-
     <!-- add a review -->
     <section>
-         <h2>Add a Review</h2>
-         <% if (user) { %>
-        <form action="/review/createReview/<%= restroom._id %>" method="POST" enctype="multipart/form-data">
-            <div class="mb-3">
-                <label for="review" class="form-label">Your review</label>
-                <input type="text" class="form-control" id="review" name="review" required>
-            </div>
+         <h2>Review</h2>
 
-            <div>
-              <label for="rating" class="form-label">Rating</label>
+         <% if (user) { %>
+        <form action="/review/createReview/<%= restroom._id %>" method="POST" enctype="multipart/form-data" class="reviewForm">
+            <h3>Leave a review</h3>
+            <div class=formField>
+                <label for="review">Your review</label>
+                <textarea id="review" name="review" row="5" required></textarea>
+            </div>
+        <div class="formRow">
+            <div class="formField">
+              <label for="rating">Rating</label>
                     <select name="rating" id="rating">
                         <option value="">Choose a rating</option>
                         <option value="5">5 Excellent</option>
@@ -64,58 +105,57 @@
                     </select>
             </div>
 
-             <div class="mb-3">
-                <label for="imageUpload" class="form-label">Photo (optional)</label>
-                <input type="file" class="form-control" id="imageUpload" name="file" accept="image/*">
+             <div class="formField">
+                <label for="imageUpload">Photo (optional)</label>
+                <input type="file" id="imageUpload" name="file" accept="image/*">
             </div>
-            <button type="submit" class="btn btn-primary">Review</button>
+        </div>  
+            <button type="submit" class="buttonP">Post review</button>
         </form>
   <%  } else{ %>
-    <p><a href="/login">Log in</a> to leave a review</p>
+    <p class="emptyText"><a href="/login">Log in</a> to leave a review</p>
     <% } %>
-  </section>
-
-
+ 
     <!-- review card: need to complete next -->
-    <section>
-        <h2>Reviews</h2>
-    
+
           <%  if(reviews.length === 0){ %>
-                <p>No reviews yet. Be the first!</p>
-           <% } %>
-        <ul>
+                <p class="emptyText">No reviews yet. Be the first!</p>
+           <% } else { %>
+        <ul class="reviewList">
             <% reviews.forEach(review => { %>
-                <li>
+                <li class="reviewItem">
+                    <!-- image -->
+                    <% if(review.image){ %>
+                        <img src="<%= review.image %>" alt="Photo of <%= restroom.name %> from a review" class="reviewThumb">  
+                   <% } %>
+                   <div>
                     <!-- shows the user for each review -->
-                    <p><%= review.author ? review.author.username : 'A User' %></p>
+                    <p class="reviewAuthor">
+                        <strong><%= review.author ? review.author.username : 'A User' %></strong>
+                    </p>
                     <!-- rating -->
-                   <% if(review.rating){ %>
-                        <p>Rating: <%= review.rating %> / 5</p>
+                    <% if(review.rating){ %>
+                        <p class="reviewRating"><%= review.rating %> / 5</p>
                    <% } %>
 
                    <!-- comment -->
                     <p><%= review.review %></p>
 
-                    <!-- image -->
-                    <% if(review.image){ %>
-                        <img src="<%= review.image %>" alt="Photo of <%= restroom.name %> from a review" width="100">  
-                   <% } %>
                    <!-- LIKES: NEED TO ADD LOGIC -->
-                    <p>Likes: <%= review.likes %></p>
+                    <!-- <p>Likes: <%= review.likes %></p> -->
 
-                    <!-- ONLY author of review can delete review -->
+                 <!-- ONLY author of review can delete review -->
                     <% if(user && review.author?._id.toString() === user._id.toString()){ %>
                        <form action="/review/deleteReview/<%= review._id %>?_method=DELETE" method="POST">
                         <button type="submit">Delete Review</button>
                        </form>
                    <% } %>
-
+                   </div>
+    
                 </li>
            <% }) %>
         </ul>
-
-        <a href="/restrooms/edit/<%= restroom._id %>">Edit</a>
-        
+        <% } %>
     </section>
     </main>
       <%- include('partials/footer') %>
