@@ -147,7 +147,7 @@
                  <!-- ONLY author of review can delete review -->
                     <% if(user && review.author?._id.toString() === user._id.toString()){ %>
                        <form action="/review/deleteReview/<%= review._id %>?_method=DELETE" method="POST">
-                        <button type="submit">Delete Review</button>
+                        <button type="submit" class="deleteButton">Delete Review</button>
                        </form>
                    <% } %>
                    </div>

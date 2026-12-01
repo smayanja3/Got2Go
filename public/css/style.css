@@ -407,11 +407,216 @@ header {
     margin: 8px 0 16px 0;
 }
 
+/* ---------- SHOW ONE RESTROOM ----------- */
+
+.showBox {
+    display: flex;
+    flex-direction:column;
+    gap: 32px;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px 20px 100px 20px;
+}
+
+.showBox h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.backLink{
+    color:var(--ink);
+    font-weight: 700;
+    min-height: 45px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+/* top section */
+
+.restroomHeader{
+    display: flex;
+    flex-direction:column;
+    gap: 10px;
+}
+
+.restroomHeader h1 {
+    font-size: 40px;
+}
+
+.addiLine {
+    color: var(--muted);
+}
+
+.actionRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.actionRow .buttonP {
+    padding: 14px 24px;
+    font-weight: 700;
+}
+
+/* detai card */
+
+.detailsCard {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.detailsHead {
+    display: flex;
+    justify-content: space-between;
+    align-items:baseline;
+    gap: 12px;
+}
+
+.detailsHead a {
+    color: var(--green);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.detailsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr))
+}
+
+.detailsGrid dt {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.detailsGrid dd {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.emptyText {
+    color: var(--muted);
+}
+
+.directions {
+    margin-top: 20px;
+}
+
+.detailsCard .tags {
+    margin-top: 16px
+}
+/* photo gallery */
+
+.photoGrid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.photoGrid img {
+    width:100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 5px;
+    display:block;
+}
+
+/* review form */
+
+.reviewForm {
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    margin-bottom: 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.reviewForm h3 {
+    font-size: 20px;
+}
+
+.formField{
+    display: flex;
+    flex-direction:column;
+    gap: 6px;
+    font-weight: 700;
+}
+
+.formRow {
+    display: flex;
+    flex-wrap:wrap;
+    gap: 16px;
+}
+
+.formField textarea,
+.formField select {
+    padding: 12px;
+    border: 2px solid var(--line);
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.reviewForm button {
+    align-self: flex-start;
+    font-weight: 700;
+}
+
+.reviewList {
+    list-style:none;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.reviewItem {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.reviewThumb {
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex:none;
+}
+
+.reviewAuthor {
+    font-size: 16px;
+    color: var(--muted);
+}
+
+.reviewAuthor strong {
+    font-size: 16px;
+    margin: 2px 0 6px 0;
+}
+
+.deleteButton {
+    margin-top: 8px;
+    background: none;
+    border: none;
+    color: #C8283C;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+    min-height: 44px;
+}
+
+
 /* ---------- FOOTER ----------- */
 
 footer {
     padding: 32px 20px 80px;
-    ;
     text-align: center;
     font-size: 16px;
     color: var(--muted);
