@@ -30,6 +30,7 @@
                <option value="nearest" <%= query.sort === 'nearest' ? 'selected' : '' %>>Nearest to me</option>
           </select>
           <button type="button" id="userLocation">Use my location</button>
+          <p id="locationMessage" class="emptyText"></p>
           </div>
           <!-- hidden from the user but stil sent as part of the query but still sent  -->
           <input type="hidden" id="lat" name="lat">
@@ -69,7 +70,7 @@
              <% if (restroom.is24Hours) {%> <span class="tag">Open 24 hours</span><% } %>
              </div>
              <% if (restroom.distance !== undefined) { %> 
-               <p><%= restroom.distance.toFixed(1) %> / miles away</p>
+               <p><%= restroom.distance.toFixed(1) %> miles away</p>
           <% } %>
           </div>
 

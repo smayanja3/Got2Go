@@ -4,6 +4,7 @@ const userLocation = document.querySelector('#userLocation')
 const latInput = document.querySelector('#lat')
 const lngInput = document.querySelector('#lng')
 const savedLocation = sessionStorage.getItem('userLocation')
+const errorMessage = document.querySelector('#locationMessage')
 
 // PUT ======================================================================
 //---- edit form on the edit page
@@ -48,6 +49,9 @@ if (userLocation) {
                     // After (clears automatically when the tab or window closes)
                     sessionStorage.setItem('userLocation', JSON.stringify(coords));
                     console.log('Saved', coords);
+                    if (errorMessage) {
+                        errorMessage.textContent = ''
+                    }
 
                     if (latInput && lngInput) {
                         latInput.value = coords.lat
@@ -55,7 +59,10 @@ if (userLocation) {
                     }
                 },
                 (error) => {
-                    console.error("Location error:", error.message); 
+                    console.error("Location error:", error.message);
+                    if (errorMessage) {
+                        errorMessage.textContent = 'Location is off. Turn it on to sort by nearest.'
+                    }
                 }
             );
         }
