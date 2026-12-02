@@ -82,14 +82,14 @@ a {
 .authBox {
     max-width: 450px;
     margin: 49px auto;
-    padding: 0 20px 100px;
+    padding: 0 20px 10px;
 }
 
 .authBox form {
     display: flex;
     flex-direction: column;
     gap: 9px;
-    margin: 20px 0;
+    margin: 10px 0;
 }
 
 .authBox input {
