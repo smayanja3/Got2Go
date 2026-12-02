@@ -2,9 +2,12 @@
         <a href="/" id="logo">Got2Go</a>
 
         <nav id="topNav">
+            <% if (path === '/restrooms/map'){ %>
+                <button type="button" id="userLocation">Use My Location</button>
+           <% } %>
             <a href="/restrooms/map" class="<%= path === '/restrooms/map' ? 'active' : '' %>">Map</a>
-            <a href="/restrooms" class="<%= path === '/restrooms/' ? 'active' : '' %>">Browse</a>
-            <a href="/profile" class="<%= path === '/' ? 'active' : '' %>">Profile</a>
+            <a href="/restrooms" class="<%= path === '/restrooms' ? 'active' : '' %>">Browse</a>
+            <!-- <a href="/profile" class="<%= path === '/' ? 'active' : '' %>">Profile</a> -->
             <% if (user) { %>
                 <span> Hi, <%= user.username %></span>
                 <a href="/logout" class="buttonS">Log Out</a>

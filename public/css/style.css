@@ -163,6 +163,33 @@ header {
     border: 2px solid var(--line);
 }
 
+#userLocation {
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px dashed var(--green);
+    background: transparent;
+    font-size: 16px;
+    font-family: "Beacon", sans-serif;
+    font-weight: 500;
+}
+
+#userLocation:hover {
+    border: 2px dashed var(--line);
+    background: var(--green);
+    color: white;
+}
+
+.applyBtn {
+    padding: 10px 12px;
+    background: var(--green);
+    color: white;
+    border: 2px solid var(--line);
+    font-size: 16px;
+    font-family: "Beacon", sans-serif;
+    font-weight: 500;
+    border-radius:10px;
+}
+
 
 /* ---------- HERO CONTAINER ----------- */
 
@@ -338,10 +365,6 @@ header {
 
 .restroomList {
     list-style: none;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
 }
 
 .restroomRow {
@@ -350,7 +373,10 @@ header {
     justify-content: space-between;
     align-items: center;
     gap: 8px;
+    background: var(--card);
     padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 5px;
     border: 1px solid var(--line)
 }
 
@@ -411,7 +437,7 @@ header {
 
 .showBox {
     display: flex;
-    flex-direction:column;
+    flex-direction: column;
     gap: 32px;
     max-width: 960px;
     margin: 0 auto;
@@ -423,8 +449,8 @@ header {
     margin-bottom: 15px;
 }
 
-.backLink{
-    color:var(--ink);
+.backLink {
+    color: var(--ink);
     font-weight: 700;
     min-height: 45px;
     align-items: center;
@@ -433,9 +459,9 @@ header {
 
 /* top section */
 
-.restroomHeader{
+.restroomHeader {
     display: flex;
-    flex-direction:column;
+    flex-direction: column;
     gap: 10px;
 }
 
@@ -471,7 +497,7 @@ header {
 .detailsHead {
     display: flex;
     justify-content: space-between;
-    align-items:baseline;
+    align-items: baseline;
     gap: 12px;
 }
 
@@ -508,6 +534,7 @@ header {
 .detailsCard .tags {
     margin-top: 16px
 }
+
 /* photo gallery */
 
 .photoGrid {
@@ -518,19 +545,19 @@ header {
 }
 
 .photoGrid img {
-    width:100%;
+    width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: 5px;
-    display:block;
+    display: block;
 }
 
 /* review form */
 
 .reviewForm {
-    display:flex;
-    flex-direction:column;
-    gap:16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
     margin-bottom: 20px;
     background: var(--card);
     border: 1px solid var(--line);
@@ -542,16 +569,16 @@ header {
     font-size: 20px;
 }
 
-.formField{
+.formField {
     display: flex;
-    flex-direction:column;
+    flex-direction: column;
     gap: 6px;
     font-weight: 700;
 }
 
 .formRow {
     display: flex;
-    flex-wrap:wrap;
+    flex-wrap: wrap;
     gap: 16px;
 }
 
@@ -569,7 +596,7 @@ header {
 }
 
 .reviewList {
-    list-style:none;
+    list-style: none;
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 10px;
@@ -587,7 +614,7 @@ header {
     height: 88px;
     object-fit: cover;
     border-radius: 8px;
-    flex:none;
+    flex: none;
 }
 
 .reviewAuthor {
