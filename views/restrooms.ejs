@@ -29,13 +29,14 @@
                 <option value="rating" <%= query.sort === 'rating' ? 'selected' : '' %>>Highest rated</option>
                <option value="nearest" <%= query.sort === 'nearest' ? 'selected' : '' %>>Nearest to me</option>
           </select>
+          <button type="button" id="userLocation">Use my location</button>
           </div>
-          <!-- hiden from the user but stil sent as part of the query but still sent  -->
+          <!-- hidden from the user but stil sent as part of the query but still sent  -->
           <input type="hidden" id="lat" name="lat">
           <input type="hidden" id="lng" name="lng">
 
           <div class="filterActions">
-               <a href="/restrooms" class="resetLink">Rest</a>     
+               <a href="/restrooms" class="resetLink">Reset</a>     
                <button type="submit">Apply</button>
           </div>
      </form>
@@ -67,6 +68,9 @@
              <% if (restroom.babyChanging) {%> <span class="tag">Changing table</span><% } %> 
              <% if (restroom.is24Hours) {%> <span class="tag">Open 24 hours</span><% } %>
              </div>
+             <% if (restroom.distance !== undefined) { %> 
+               <p><%= restroom.distance.toFixed(1) %> / miles away</p>
+          <% } %>
           </div>
 
           <!-- rating section -->

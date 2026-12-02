@@ -30,7 +30,7 @@ async function addPins() {
     const mapElement = document.querySelector('gmp-map')
 
     // if user saves their location and center to their location
-    const saved = localStorage.getItem('userLocation')
+    const saved = sessionStorage.getItem('userLocation')
     if(saved){
         const { lat, lng } = JSON.parse(saved)
         mapElement.center = {  lat, lng }

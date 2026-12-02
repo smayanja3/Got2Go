@@ -1,6 +1,18 @@
 const Restroom = require('../models/restroom')
 const Review = require('../models/review')
 
+//Haversine formula (distance between user and the restroom)
+
+function distanceinMiles(lat1, lng1, lat2, lng2){
+    const R = 3958.8    // <-- earth radius in miles
+    const toRad = deg => deg * Math.PI/ 180  // <-- deg -> radius
+    const dLat = toRad(lat2 -lat1)
+    const dLng = toRad(lng2 -lng1)
+    const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2
+    return 2 * R * Math.asin(Math.sqrt(a))
+}
+
 module.exports = {
     index: async (req, res) => {
         console.log('query', req.query)
@@ -22,10 +34,22 @@ module.exports = {
                 sortBy.avgRating = -1
             }
 
-            console.log('filter', filter)
+            let restrooms = await Restroom.find(filter).sort(sortBy).lean() // <- returns every restrooms need to filter 
+            
+            // sorting by distance, 
 
-            const restrooms = await
-                Restroom.find(filter).sort(sortBy) // <- returns every restrooms need to filter 
+            const lat = Number(req.query.lat)
+            const lng = Number(req.query.lng)
+
+            if(req.query.sort === 'nearest' && !isNaN(lat) && !isNaN(lng)){
+                restrooms = restrooms
+                .filter(r => r.lat != null && r.lng != null)
+                .map(r => ({...r, distance: distanceinMiles(lat, lng, r.lat, r.lng)}))
+                .sort((a,b) => a.distance - b.distance)
+            }
+
+            //console.log('filter', filter)
+
             res.render('restrooms', { restrooms, query: req.query })
         } catch (err) {
             console.log(err.message)
@@ -41,10 +65,7 @@ module.exports = {
     map: (req, res) => {
         res.render('map', { apiKey: process.env.GOOGLE_MAPS_API_KEY })
     },
-    //users location
-    userLocation: (req, res) => {
-        //sort restrooms by location
-    },
+
     editForm: async (req, res) => {
         try {
             const restroom = await Restroom.findById(req.params.id)

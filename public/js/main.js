@@ -3,7 +3,7 @@ const userLocation = document.querySelector('#userLocation')
 // used to create sort restrooms rom nearest to me
 const latInput = document.querySelector('#lat')
 const lngInput = document.querySelector('#lng')
-const savedLocation = localStorage.getItem('userLocation')
+const savedLocation = sessionStorage.getItem('userLocation')
 
 // PUT ======================================================================
 //---- edit form on the edit page
@@ -45,23 +45,22 @@ if (userLocation) {
                         lat: position.coords.latitude,
                         lng: position.coords.longitude
                     };// need stringify because localStorage can only store strings
-                    localStorage.setItem('userLocation', JSON.stringify(coords));
+                    // After (clears automatically when the tab or window closes)
+                    sessionStorage.setItem('userLocation', JSON.stringify(coords));
                     console.log('Saved', coords);
 
                     if (latInput && lngInput) {
                         latInput.value = coords.lat
                         lngInput.value = coords.lng
                     }
-
                 },
                 (error) => {
-                    console.error("Location error:", error.message);
+                    console.error("Location error:", error.message); 
                 }
             );
         }
     })
 }
-
 
 //SORT- NEAREST TO ME ===================================================================
 //---- 
@@ -73,6 +72,3 @@ if (latInput && lngInput && savedLocation) {
     latInput.value = lat
     lngInput.value = lng
 }
-
-//WHERE I LEFT OFF 11/26 SAT
-//lat nad lng are strings converyt to numbers nd then use them in the sort
