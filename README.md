@@ -2,8 +2,6 @@
 
 > **Work in progress:** this is my Demo Day build. Features are still being added, and things may change or break.
 
-# Got2Go
-
 **A free, community-updated map of public restrooms in Boston.**
 
 Got2Go helps you find a clean, public restroom near you fast. It also shows the details that matter before you walk over: whether it's free, when it's open, whether it has a baby changing table, and what other people thought of it.
