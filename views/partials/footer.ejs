@@ -6,10 +6,11 @@
     <a href="/" class="<%= path === '/' ? 'active' : '' %>">Home</a>
     <a href="/restrooms/map" class="<%= path === '/restrooms/map' ? 'active' : '' %>">Map</a>
     <a href="/restrooms" class="<%= path === '/restrooms/' ? 'active' : '' %>">Browse</a>
+    <a href="/login" class="<%= path === '/login' || path === '/signup' ? 'active' : '' %>">Log in</a>
 
-   <% if(user){ %>
+   <!-- <% if(user){ %>
         <a href="/profile" class="<%= path === '/profile' ? 'active' : '' %>">Profile</a>
    <% } else { %>
         <a href="/login" class="<%= path === '/login' || path === '/signup' ? 'active' : '' %>">Log in</a>
-   <% } %>
+   <% } %> -->
 </nav>
