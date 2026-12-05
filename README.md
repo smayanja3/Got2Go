@@ -147,7 +147,7 @@ A few details worth pointing out:
 
 1. **Download the code**
    ```bash
-   git clone <your-repo-url>
+   git clone <https://github.com/smayanja3/restroomDemoDay.git>
    cd restroom-finder
    ```
 
