@@ -8,6 +8,12 @@ Got2Go helps you find a clean, public restroom near you fast. It also shows the 
 
 **Live app:** [restroomdemoday-1.onrender.com](https://restroomdemoday-1.onrender.com/)
 
+**Demo Got2Go**
+Log in with the demo account:
+
+   - Email: sample@sample.com
+   - Password: sample@123
+
 ## Preview
 ![Got2Go](g2g.png)
 
