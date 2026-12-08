@@ -1,34 +1,50 @@
-<%- include('partials/head', { title: 'Got2Go: find a clean restroom, fast'}) %>
-<%- include('partials/nav') %>
-<main>
+<%- include('partials/head', { title: 'Got2Go: find a clean restroom, fast' }) %>
+    <%- include('partials/nav') %>
+        <main class="editBox">
+            <a href="/restrooms/<%= restroom._id %>" class="backLink">← Back to restroom</a>
 
-   <form id="editF" data-id="<%= restroom._id %>">
+            <form id="editF" class="editForm" data-id="<%= restroom._id %>">
+                <div class="editHeader">
+                    <h1>Edit <%= restroom.name %>
+                    </h1>
+                    <p class="addiLine">
+                        <%= restroom.address %>
+                    </p>
+                </div>
 
-        <h1>Edit <%= restroom.name %></h1>
-        <p><%= restroom.address %></p>
+                <div class="editField">
+                    <label for="hours">Hours <span class="hint">(if not 24 hours)</span></label>
+                    <input type="text" id="hours" name="hours" value="<%= restroom.hours %>"
+                        placeholder="e.g. 8am – 10pm">
+                </div>
 
-        <p>
-            <label for="hours">Hours (if not 24 hours)</label>
-            <input type="text" id="hours" name="hours" value="<%= restroom.hours %>">
-        </p>
 
-        <p>
-            <label><input type="checkbox"  id="isFree" name="isFree" <%= restroom.isFree ? 'checked' : '' %>>Free to use</label>
-        </p>
+                <div class="checkGroup" role="group" aria-labelledby="amenitiesTitle">
+                    <p id="amenitiesTitle" class="groupTitle">Amenities</p>
 
-        <p>
-            <label><input type="checkbox"  id="is24Hours" name="is24Hours" <%= restroom.is24Hours ? 'checked' : '' %>>Open 24 hours</label>
-        </p>
+                    <label class="checkRow">
+                        <input type="checkbox" id="isFree" name="isFree" <%=restroom.isFree ? 'checked' : '' %>>
+                        Free to use</label>
 
-        <p>
-            <label><input type="checkbox"  id="babyChanging" name="babyChanging" <%= restroom.babyChanging ? 'checked' : '' %>>Baby changing table</label>
-        </p>
-        <button type="submit">Save Changes</button>
-        <a href="/restrooms/<%= restroom._id %>">Cancel</a>
-    </form>
-    </main>
-    <%- include('partials/footer') %>
-    <script src="/js/main.js"></script>
-</body>
 
-</html>
+                    <label class="checkRow">
+                        <input type="checkbox" id="is24Hours" name="is24Hours" <%=restroom.is24Hours ? 'checked' : ''
+                            %>>Open 24 hours</label>
+
+
+                    <label class="checkRow">
+                        <input type="checkbox" id="babyChanging" name="babyChanging" <%=restroom.babyChanging
+                            ? 'checked' : '' %>>Baby changing table</label>
+
+                </div>
+                <div class="editActions">
+                    <button type="submit" class="buttonP">Save Changes</button>
+                    <a href="/restrooms/<%= restroom._id %>" class="buttonS">Cancel</a>
+                </div>
+            </form>
+        </main>
+        <%- include('partials/footer') %>
+            <script src="/js/main.js"></script>
+            </body>
+
+            </html>
